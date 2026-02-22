@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dada Dadi Health Saathi</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#eef5ff;
+    text-align:center;
+    padding:20px;
+}
+.container{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    max-width:400px;
+    margin:auto;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+button{
+    padding:10px 15px;
+    background:#4CAF50;
+    color:white;
+    border:none;
+    border-radius:5px;
+    margin-top:10px;
+    cursor:pointer;
+}
+#result{
+    margin-top:15px;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>👵 Dada Dadi Health Saathi 👴</h2>
+
+<input type="file" accept="image/*" capture="camera" id="photo">
+<br>
+<button onclick="analyzeMedicine()">दवाई पहचानें</button>
+
+<div id="result"></div>
+
+<br><br>
+<button onclick="setReminder()">Reminder Set करें</button>
+<button onclick="confirmTaken()">दवाई ले ली</button>
+
+</div>
+
+<script>
+
+let medicineTaken = false;
+
+function analyzeMedicine(){
+
+    // Demo AI result
+    const disease = "ब्लड प्रेशर";
+    const dose = "दिन में 1 बार सुबह लें";
+
+    document.getElementById("result").innerHTML =
+        "यह " + disease + " की दवा है।<br>" + dose;
+
+    // Voice बोलना
+    const msg = new SpeechSynthesisUtterance(
+        "यह " + disease + " की दवा है। " + dose
+    );
+    msg.lang="hi-IN";
+    speechSynthesis.speak(msg);
+}
+
+function setReminder(){
+    alert("Reminder 10 सेकंड में बजेगा (Demo)");
+
+    setTimeout(function(){
+        if(!medicineTaken){
+            speakReminder();
+            sendFamilyAlert();
+        }
+    },10000);
+}
+
+function speakReminder(){
+    const reminder = new SpeechSynthesisUtterance(
+        "आपकी दवाई का समय हो गया है। कृपया दवाई लें।"
+    );
+    reminder.lang="hi-IN";
+    speechSynthesis.speak(reminder);
+}
+
+function confirmTaken(){
+    medicineTaken = true;
+    alert("धन्यवाद! आपने दवाई ले ली।");
+}
+
+function sendFamilyAlert(){
+    alert("⚠️ दवाई नहीं ली गई! परिवार को सूचना भेजी जा रही है।");
+
+    // Real version में यहाँ Firebase या SMS API लगेगा
+}
+
+</script>
+
+</body>
+</html>
